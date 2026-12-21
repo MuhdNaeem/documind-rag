@@ -31,6 +31,11 @@ store = HybridDocumentStore(
 )
 
 
+def _ensure_seeded() -> None:
+    if SAMPLE_DOCS_DIR.exists() and not store.list_documents():
+        store.ingest_directory(SAMPLE_DOCS_DIR)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global store
@@ -40,8 +45,7 @@ async def lifespan(_: FastAPI):
         chunk_overlap=settings.chunk_overlap,
         rrf_k=settings.rrf_k,
     )
-    if SAMPLE_DOCS_DIR.exists() and not store.list_documents():
-        store.ingest_directory(SAMPLE_DOCS_DIR)
+    _ensure_seeded()
     yield
     store.close()
 
@@ -56,6 +60,7 @@ app = FastAPI(
 
 @app.get("/health")
 def health() -> dict:
+    _ensure_seeded()
     docs = store.list_documents()
     return {
         "status": "ok",
@@ -98,6 +103,7 @@ def ingest_sample() -> dict:
 
 @app.post("/query", response_model=QueryResponse)
 def query_knowledge_base(payload: QueryRequest) -> QueryResponse:
+    _ensure_seeded()
     t0 = time.perf_counter()
     chunks = store.retrieve(payload.question, top_k=payload.top_k, mode=payload.mode)
     answer, citations, provider = synthesize_answer(payload.question, chunks)

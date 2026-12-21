@@ -1,13 +1,18 @@
 """Application configuration loaded from environment variables."""
 
+import os
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _default_db_path() -> str:
+    return "/tmp/documind.db" if os.getenv("VERCEL") else "./data/documind.db"
 
 
 class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
-    database_path: str = "./data/documind.db"
+    database_path: str = _default_db_path()
     chunk_size: int = 450
     chunk_overlap: int = 80
     top_k_default: int = 3

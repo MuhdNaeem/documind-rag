@@ -1,0 +1,26 @@
+[
+  {
+    "question": "What is the rollback procedure after a failed production deployment?",
+    "expected_source": "deployment_runbook.md"
+  },
+  {
+    "question": "How long do canary rollouts run before promoting to 100 percent traffic?",
+    "expected_source": "deployment_runbook.md"
+  },
+  {
+    "question": "What is the maximum expiration time for signed bearer tokens?",
+    "expected_source": "api_security_guide.md"
+  },
+  {
+    "question": "What rate limit applies to authenticated routes and anonymous login endpoints?",
+    "expected_source": "api_security_guide.md"
+  },
+  {
+    "question": "How quickly must an engineer publish an initial status update for a SEV-1 incident?",
+    "expected_source": "incident_sla.md"
+  },
+  {
+    "question": "When is a blameless postmortem due after a SEV-2 outage?",
+    "expected_source": "incident_sla.md"
+  }
+]

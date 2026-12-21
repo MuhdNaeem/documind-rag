@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: documind-rag
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /tmp/documind.db

@@ -1,8 +1,10 @@
 # DocuMind RAG
 
+**[Live Demo](https://documind-rag-navy.vercel.app)** · **[API Docs](https://documind-rag-navy.vercel.app/docs)** · **[Health Check](https://documind-rag-navy.vercel.app/health)**
+
 A lightweight, backend-grade **Hybrid Retrieval-Augmented Generation (RAG)** knowledge engine built with **FastAPI**, **SQLite FTS5 (BM25)**, and **TF-IDF cosine similarity** fused via **Reciprocal Rank Fusion (RRF)** — with inline source citations and an automated retrieval evaluation harness.
 
-> **Offline-first & reproducible:** Runs end-to-end locally, in CI, and on free-tier hosting with zero paid API keys using a grounded extractive synthesizer.
+> **Offline-first & deployment note:** Deployed on Vercel Hobby (free tier, \$0) with ephemeral `/tmp` SQLite storage (seeded automatically with 3 sample docs on cold start) and zero paid API keys required.
 
 ## Architecture
 
